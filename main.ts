@@ -637,7 +637,11 @@ function main(): void {
   };
 
   mkdirSync(outDir, { recursive: true });
-  writeFileSync(join(outDir, 'board.json'), JSON.stringify(boardDoc, null, 2) + '\n');
+  // board.json is written compact, on one line. It is generated data: a
+  // pretty-printed copy would run to thousands of lines and say nothing
+  // more — JSON parses the same either way, and the board stays identical.
+  // the board is data to run, not code to read.
+  writeFileSync(join(outDir, 'board.json'), JSON.stringify(boardDoc) + '\n');
 
   const dashOut = join(outDir, 'dashboard');
   mkdirSync(dashOut, { recursive: true });
