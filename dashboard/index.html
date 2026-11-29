@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Token launch radar: 200 pre-token protocols ranked by implied value, fitted from live-token comps, each with a costed farm plan.">
+<title>Token Launch Radar — radar-6</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="hero">
+  <p class="kicker">TOKEN LAUNCH RADAR &middot; RADAR-6</p>
+  <h1>Which pre-token protocol would be worth the most — and is it worth farming?</h1>
+  <p class="lede">200 pre-token protocols ranked by implied launch value, fitted from the protocols that already trade. Every row carries a costed farm plan and an honest verdict.</p>
+  <div class="stats" id="stats"></div>
+  <p class="formula" id="formula"></p>
+  <p class="valid" id="valid"></p>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="board" class="on">Board</button>
+  <button data-tab="live">Live-token comps</button>
+  <button data-tab="method">Method &amp; limits</button>
+</nav>
+
+<section id="tab-board">
+  <p class="howto">How to read it: implied value is what the protocol would be worth if it launched at the curve price today; expected value is implied value times its cohort launch odds; net is one farmer&rsquo;s slice of a community share of the expected value, minus capital and gas — the slice splits the share among an estimated farmer count (one per $25,000 of TVL), so the biggest, most crowded names can read SKIP even at the top of the board. See Method &amp; limits for the full reasoning.</p>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search name or slug" aria-label="Search">
+    <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+    <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+    <label class="chk"><input id="watch" type="checkbox"> Watchlist only</label>
+    <select id="sort" aria-label="Sort">
+      <option value="implied">Sort: implied value</option>
+      <option value="tvl">Sort: TVL</option>
+      <option value="age">Sort: age</option>
+      <option value="net">Sort: net / hour</option>
+      <option value="name">Sort: name</option>
+    </select>
+    <label class="sel">Capital
+      <select id="capital">
+        <option value="100">$100</option>
+        <option value="500" selected>$500</option>
+        <option value="1000">$1K</option>
+        <option value="10000">$10K</option>
+      </select>
+    </label>
+    <label class="sel">Community share
+      <select id="share">
+        <option value="0.05">5%</option>
+        <option value="0.1" selected>10%</option>
+        <option value="0.2">20%</option>
+      </select>
+    </label>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="tablewrap">
+    <table id="board">
+      <thead><tr>
+        <th>#</th><th>Protocol</th><th>TVL</th><th>Age</th>
+        <th>Implied value</th><th>Expected</th><th>Launch odds</th><th>Verdict</th><th>Net</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p class="hint">Net and verdict use the capital and community share above, recomputed live. Click any row for its model breakdown, farm plan and sensitivity table.</p>
+  <article id="detail" class="detail" hidden></article>
+</section>
+
+<section id="tab-live" hidden>
+  <h2>Live-token comps — what the curve was fitted from</h2>
+  <p>These protocols already trade. The curve prices them from TVL alone; the multiple column shows how far each one sits from its curve value. The median miss of the blind test is the honest error bar on every implied value.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Protocol</th><th>TVL</th><th>Market cap</th><th>Curve value</th><th>Multiple</th></tr></thead>
+      <tbody id="liveRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="tab-method" hidden>
+  <h2>Method — and what it cannot do</h2>
+  <div id="methodBody"></div>
+</section>
+
+<footer>
+  <p id="source"></p>
+  <p>Implied values are this entry&rsquo;s own claims, computed from the snapshot alone — never make.fun&rsquo;s, never a prediction that a token will launch or when. A protocol on the watchlist records no token in DefiLlama; that is not proof it has none.</p>
+</footer>
+<script src="z-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

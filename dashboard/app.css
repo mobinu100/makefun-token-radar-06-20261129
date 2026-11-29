@@ -1,0 +1,141 @@
+:root {
+  --paper: #faf8f1;
+  --card: #ffffff;
+  --ink: #1c2733;
+  --muted: #5b6b7a;
+  --line: #d9dee3;
+  --teal: #0f766e;
+  --teal-soft: #e0f2ef;
+  --amber: #b45309;
+  --green: #15803d;
+  --red: #b91c1c;
+  --gold: #92400e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 1080px;
+  padding: 0 20px 48px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+h1 { font-size: 24px; line-height: 1.2; margin: 6px 0 8px; letter-spacing: -0.02em; }
+h2 { font-size: 22px; margin: 28px 0 8px; }
+p { margin: 8px 0; }
+.hero { padding: 16px 0 6px; border-bottom: 3px solid var(--ink); }
+.kicker { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; color: var(--teal); margin: 0; }
+.lede { font-size: 16px; color: var(--muted); max-width: 820px; margin: 4px 0; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 7px 11px;
+  min-width: 104px;
+}
+.stat b { display: block; font-size: 20px; line-height: 1.1; }
+.stat span { font-size: 12px; color: var(--muted); }
+.formula { font-size: 14px; margin: 6px 0 2px; }
+.formula code { background: var(--teal-soft); padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+.valid { font-size: 13px; color: var(--muted); margin: 2px 0; }
+.tabs { display: flex; gap: 8px; margin: 12px 0 4px; }
+.tabs button {
+  font: inherit; font-weight: 600;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+}
+.tabs button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.controls {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  margin: 10px 0 4px;
+}
+.controls input[type="search"], .controls select {
+  font: inherit; padding: 7px 9px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--card);
+}
+.controls input[type="search"] { min-width: 160px; }
+.chk, .sel { font-size: 14px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+.count { font-size: 14px; color: var(--muted); margin: 4px 0; }
+.howto { font-size: 14px; background: var(--teal-soft); border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: #f3efe6; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: #f4f8f7; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.big { font-size: 16px; font-weight: 700; }
+.sub { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+.pill {
+  display: inline-block; padding: 2px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+}
+.pill.FARM { background: #dcfce7; color: var(--green); }
+.pill.THIN { background: #fef3c7; color: var(--gold); }
+.pill.SKIP { background: #fee2e2; color: var(--red); }
+.hint { font-size: 13px; color: var(--muted); }
+
+.detail {
+  margin-top: 16px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--card);
+  padding: 18px 20px;
+}
+.detail h2 { margin-top: 0; font-size: 24px; }
+.detail h3 { font-size: 16px; margin: 16px 0 6px; }
+.detail .close {
+  float: right; font: inherit; font-size: 13px;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--card); padding: 4px 10px; cursor: pointer;
+}
+.breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.breakdown .cell { border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; }
+.breakdown .cell b { display: block; font-size: 20px; }
+.breakdown .cell span { font-size: 12px; color: var(--muted); }
+.breakdown .cell.eq { background: var(--teal-soft); border-color: var(--teal); }
+.steps { margin: 6px 0; padding-left: 22px; }
+.steps li { margin: 7px 0; }
+.note {
+  border-left: 4px solid var(--amber);
+  background: #fffbeb;
+  padding: 10px 14px;
+  border-radius: 0 8px 8px 0;
+  font-size: 14px;
+}
+.sens { font-size: 13px; }
+.sens td, .sens th { white-space: normal; }
+.sens td:first-child { font-weight: 700; }
+footer { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 14px; font-size: 13px; color: var(--muted); }
+.miss { color: var(--ink); }
+
+/* Detail-shot mode: opened from a #/detail/ link, the page leads with the
+   detail panel instead of the full board, so a screenshot from the top of
+   the page shows the breakdown, economics and farm plan. */
+body.shot-detail .lede,
+body.shot-detail .stats,
+body.shot-detail .formula,
+body.shot-detail .valid,
+body.shot-detail .howto,
+body.shot-detail .controls,
+body.shot-detail .tablewrap,
+body.shot-detail .hint,
+body.shot-detail #count { display: none; }
+body.shot-detail .detail { padding: 14px 16px; margin-top: 10px; }
+body.shot-detail .steps li { margin: 4px 0; }
+body.shot-detail .detail h3 { margin: 12px 0 4px; }
+
+@media (max-width: 640px) {
+  body { padding: 0 12px 36px; font-size: 15px; }
+  h1 { font-size: 22px; }
+  .stat { min-width: 100px; padding: 7px 10px; }
+  .stat b { font-size: 20px; }
+  .lede { font-size: 15px; }
+  th, td { padding: 7px 6px; font-size: 13px; }
+  .detail { padding: 14px; }
+}
